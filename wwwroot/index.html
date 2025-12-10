@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery AJAX GET Demo</title>
+    <!-- 1. Include jQuery from a CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: sans-serif; padding: 2em; }
+        button { font-size: 1em; padding: 0.5em 1em; margin-bottom: 1em; }
+        ul { list-style-type: none; padding-left: 0; }
+        li { background-color: #f0f0f0; padding: 0.5em; border-radius: 4px; margin-bottom: 0.25em; }
+    </style>
+</head>
+<body>
+
+    <h1>User List</h1>
+    <p>Click the button to fetch users from the <code>/api/users</code> endpoint.</p>
+    <button id="load-users-btn">Load Users</button>
+    <ul id="user-list">
+        <!-- User data will be loaded here by AJAX -->
+    </ul>
+    <div id="error-message" style="color: red;"></div>
+
+    <!-- 2. Your jQuery script -->
+    <script>
+        $(document).ready(function() {
+            $('#load-users-btn').on('click', function() {
+                // Clear previous results and errors
+                const userList = $('#user-list');
+                const errorMessage = $('#error-message');
+                userList.empty();
+                errorMessage.empty();
+
+                // Use the $.get() shorthand to fetch data from the API
+                $.get('/api/users', function(users) {
+                    // This is the success callback. 'users' is the parsed JSON array.
+                    users.forEach(function(user) {
+                        userList.append('<li>' + user.name + ' (ID: ' + user.id + ')</li>');
+                    });
+                }).fail(function() {
+                    // This function is called if the request fails.
+                    errorMessage.text('An error occurred while fetching the user list.');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
